@@ -26,6 +26,33 @@ for the contract.
 
 _Nothing yet._
 
+## [6.0.0] — 2026-10-31 — **MAJOR (dependency-only, no shape change)** — zod v3 → v4.6.7
+
+**No field, schema, or endpoint change.** The `zod` runtime dependency underneath every
+schema in this package moves from `^3.23.0` to `~4.6.7` (DEF-55 §30, GHSA-mrhx-c7xc-m3w5 —
+zod < 4.6.6, HIGH, no 3.x patch exists). Classified MAJOR, not because any response shape
+changed, but because the dependency itself moved a major version and this package's own
+versioning convention (above) keys off breaking-vs-additive for its OWN content; a
+consumer that pins by exact npm git tag is unaffected either way (they get a working
+compiled `dist/` regardless of which zod built it).
+
+- `package.json`: `"zod": "~4.6.7"` (pinned exact, not `^`).
+- `ZodTypeAny` (used in `src/envelope.ts`, `src/__smoke__/examples.ts`) required NO code
+  change — confirmed still a valid export in v4.6.7 (an earlier draft of the migration
+  plan assumed it was removed; corrected after reading the real v4.6.7 source).
+- All 15 schema `*_EXAMPLE` fixtures still validate their own schema (`npm test`); all 13
+  export surfaces still resolve (`npm run test:exports`); `tsc` builds clean.
+- Pre-publish gate run in full per `porto-be/docs/contracts/WEBSITE_MODEL_RCV_PUBLISH_GATES.md`:
+  Group A (this package, above) + Group B (porto-be boundary suite, 31 suites/1316 tests) +
+  Group C (porto-rs parity, `cargo test --lib` 371 tests + `cargo test --test parity`
+  112 tests) — all green.
+- `porto-rs`'s `vendor/website-model-rcv` pointer and the 4 RCV template npm pins are
+  **unchanged** (still v5.0.0) — this release is not yet consumed anywhere; each consumer
+  repins on its own schedule per the independent-versioning policy in
+  `template-architecture.md`.
+
+[6.0.0]: https://github.com/yuzamarde/website-model-rcv/releases/tag/v6.0.0
+
 ## [5.0.0] — 2026-10-04 — **BREAKING** — removed `/api/public/user/:username`
 
 ### Breaking
