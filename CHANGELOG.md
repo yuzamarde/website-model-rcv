@@ -26,6 +26,16 @@ for the contract.
 
 _Nothing yet._
 
+## [6.1.0] — 2026-12-08 — MINOR (additive) — three experience contract types
+
+- `EXPERIENCE_CONTRACT_TYPES` (`src/schemas/experience.ts`) gains `Contract`, `Freelance` and `Self-employed`, appended after
+  the existing three (order unchanged). `PositionSchema.contract` accepts them. Same values as model-rcv v9.0.0
+  (`definitions/experience.js`). QA-0091 RFC-0087 IMP2.
+- Why first: a stored new value must be known by the public shape before the dashboard contract lets users save it
+  (RFC-0087 risk R8). Publish this tag, pin it in porto-be and porto-rs, then release model-rcv v9.0.0.
+- Consumers: templates print `contract` as text; no repin or rebuild is required. The longest new label, `Self-employed`
+  (13 characters), is checked in the templates by RFC-0087 IMP6.
+
 ## [6.0.0] — 2026-10-31 — **MAJOR (dependency-only, no shape change)** — zod v3 → v4.6.7
 
 **No field, schema, or endpoint change.** The `zod` runtime dependency underneath every

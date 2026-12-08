@@ -8,7 +8,9 @@
  */
 import { z } from 'zod';
 
-export const EXPERIENCE_CONTRACT_TYPES = ['Full time', 'Part time', 'Internship'] as const;
+// RFC-0087 (v6.1.0): Contract, Freelance and Self-employed appended. Additive-only: never remove or reorder a value.
+// Same values, same order as model-rcv `definitions/experience.js`.
+export const EXPERIENCE_CONTRACT_TYPES = ['Full time', 'Part time', 'Internship', 'Contract', 'Freelance', 'Self-employed'] as const;
 export type ExperienceContractType = (typeof EXPERIENCE_CONTRACT_TYPES)[number];
 
 export const EXPERIENCE_TYPE_WORK = ['Remote', 'Onsite', 'Hybrid'] as const;
