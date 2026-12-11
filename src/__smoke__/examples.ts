@@ -24,6 +24,13 @@ import {
     TrackResponseSchema, TRACK_RESPONSE_EXAMPLE,
     VisitorRecordSchema, VISITOR_RECORD_EXAMPLE,
     VisitorPortfolioRecordSchema, VISITOR_PORTFOLIO_RECORD_EXAMPLE,
+    VisitorWriteSchema, VISITOR_WRITE_EXAMPLE,
+    VisitorPortfolioWriteSchema, VISITOR_PORTFOLIO_WRITE_EXAMPLE,
+    // v6.2.0 (RFC-0089) — blog entries
+    BlogItemSchema, BLOG_ITEM_EXAMPLE,
+    BlogListSchema, BLOG_LIST_EXAMPLE,
+    BlogListEnvelopeSchema, BLOG_LIST_ENVELOPE_EXAMPLE,
+    VisitorBlogWriteSchema, VISITOR_BLOG_WRITE_EXAMPLE,
 } from '../index.js';
 import type { ZodTypeAny } from 'zod';
 
@@ -43,6 +50,12 @@ const cases: Array<[string, ZodTypeAny, unknown]> = [
     ['visitor/trackResponse', TrackResponseSchema, TRACK_RESPONSE_EXAMPLE],
     ['visitor/record', VisitorRecordSchema, VISITOR_RECORD_EXAMPLE],
     ['visitor/portfolioRecord', VisitorPortfolioRecordSchema, VISITOR_PORTFOLIO_RECORD_EXAMPLE],
+    ['visitor/write', VisitorWriteSchema, VISITOR_WRITE_EXAMPLE],
+    ['visitor/portfolioWrite', VisitorPortfolioWriteSchema, VISITOR_PORTFOLIO_WRITE_EXAMPLE],
+    ['blog/item', BlogItemSchema, BLOG_ITEM_EXAMPLE],
+    ['blog/list', BlogListSchema, BLOG_LIST_EXAMPLE],
+    ['blog/list-envelope', BlogListEnvelopeSchema, BLOG_LIST_ENVELOPE_EXAMPLE],
+    ['visitor/blogWrite', VisitorBlogWriteSchema, VISITOR_BLOG_WRITE_EXAMPLE],
 ];
 
 let failed = 0;

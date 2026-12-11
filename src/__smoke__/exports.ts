@@ -29,8 +29,10 @@ const subpaths = [
     { subpath: './schemas/portfolio', mustHave: ['PortfolioSchema', 'PortfolioItemSchema', 'PortfolioCategorySchema', 'PortfolioImageBlockSchema', 'PortfolioDescriptionBlockSchema', 'PortfolioContentBlockSchema', 'PortfolioListItemSchema', 'PortfolioListSchema', 'PortfolioListMetaSchema', 'PortfolioListEnvelopeSchema', 'PORTFOLIO_STATUS_VALUES', 'PORTFOLIO_VISIBILITY_VALUES', 'PORTFOLIO_BLOCK_TYPES', 'PORTFOLIO_EXAMPLE', 'PORTFOLIO_LIST_EXAMPLE', 'PORTFOLIO_LIST_ENVELOPE_EXAMPLE'] },
     { subpath: './schemas/skillStack', mustHave: ['SkillStackSchema', 'SkillStackItemSchema', 'SkillCategorySchema', 'SKILL_PROFICIENCY_VALUES', 'SKILL_STACK_EXAMPLE'] },
     { subpath: './schemas/meta', mustHave: ['MetaSchema', 'META_EXAMPLE'] },
-    { subpath: './schemas/sitemap', mustHave: ['SitemapSchema', 'SITEMAP_SECTIONS', 'SITEMAP_EXAMPLE'] },
-    { subpath: './schemas/visitor', mustHave: ['TrackQuerySchema', 'TrackResponseSchema', 'VisitorRecordSchema', 'VisitorPortfolioRecordSchema', 'VisitorWriteSchema', 'VisitorPortfolioWriteSchema', 'VISITOR_DEVICE_VALUES', 'TRACK_RESPONSE_EXAMPLE', 'VISITOR_RECORD_EXAMPLE', 'VISITOR_PORTFOLIO_RECORD_EXAMPLE', 'VISITOR_WRITE_EXAMPLE', 'VISITOR_PORTFOLIO_WRITE_EXAMPLE'] },
+    { subpath: './schemas/sitemap', mustHave: ['SitemapSchema', 'SITEMAP_SECTIONS', 'SITEMAP_EXAMPLE', 'SitemapPortfolioRefSchema', 'SitemapBlogRefSchema'] },
+    { subpath: './schemas/visitor', mustHave: ['TrackQuerySchema', 'TrackResponseSchema', 'VisitorRecordSchema', 'VisitorPortfolioRecordSchema', 'VisitorWriteSchema', 'VisitorPortfolioWriteSchema', 'VISITOR_DEVICE_VALUES', 'TRACK_RESPONSE_EXAMPLE', 'VISITOR_RECORD_EXAMPLE', 'VISITOR_PORTFOLIO_RECORD_EXAMPLE', 'VISITOR_WRITE_EXAMPLE', 'VISITOR_PORTFOLIO_WRITE_EXAMPLE', 'VisitorBlogWriteSchema', 'VISITOR_BLOG_WRITE_EXAMPLE'] },
+    // v6.2.0 (RFC-0089) — blog entries
+    { subpath: './schemas/blog', mustHave: ['BlogItemSchema', 'BlogListItemSchema', 'BlogListSchema', 'BlogListMetaSchema', 'BlogListEnvelopeSchema', 'BlogImageBlockSchema', 'BlogDescriptionBlockSchema', 'BlogVideoBlockSchema', 'BlogContentBlockSchema', 'BLOG_BLOCK_TYPES', 'BLOG_VIDEO_PROVIDERS', 'BLOG_VIDEO_ID_PATTERN', 'BLOG_ITEM_EXAMPLE', 'BLOG_LIST_EXAMPLE', 'BLOG_LIST_ENVELOPE_EXAMPLE'] },
 ];
 
 const rootMustHave = [
@@ -44,8 +46,9 @@ const rootMustHave = [
     'PortfolioSchema', 'PortfolioItemSchema', 'PortfolioCategorySchema', 'PortfolioImageBlockSchema', 'PortfolioDescriptionBlockSchema', 'PortfolioContentBlockSchema', 'PortfolioListItemSchema', 'PortfolioListSchema', 'PortfolioListMetaSchema', 'PortfolioListEnvelopeSchema', 'PORTFOLIO_STATUS_VALUES', 'PORTFOLIO_VISIBILITY_VALUES', 'PORTFOLIO_BLOCK_TYPES', 'PORTFOLIO_EXAMPLE', 'PORTFOLIO_LIST_EXAMPLE', 'PORTFOLIO_LIST_ENVELOPE_EXAMPLE',
     'SkillStackSchema', 'SkillStackItemSchema', 'SkillCategorySchema', 'SKILL_PROFICIENCY_VALUES', 'SKILL_STACK_EXAMPLE',
     'MetaSchema', 'META_EXAMPLE',
-    'SitemapSchema', 'SITEMAP_SECTIONS', 'SITEMAP_EXAMPLE',
-    'TrackQuerySchema', 'TrackResponseSchema', 'VisitorRecordSchema', 'VisitorPortfolioRecordSchema', 'VisitorWriteSchema', 'VisitorPortfolioWriteSchema', 'VISITOR_DEVICE_VALUES', 'TRACK_RESPONSE_EXAMPLE', 'VISITOR_RECORD_EXAMPLE', 'VISITOR_PORTFOLIO_RECORD_EXAMPLE', 'VISITOR_WRITE_EXAMPLE', 'VISITOR_PORTFOLIO_WRITE_EXAMPLE',
+    'SitemapSchema', 'SITEMAP_SECTIONS', 'SITEMAP_EXAMPLE', 'SitemapPortfolioRefSchema', 'SitemapBlogRefSchema',
+    'TrackQuerySchema', 'TrackResponseSchema', 'VisitorRecordSchema', 'VisitorPortfolioRecordSchema', 'VisitorWriteSchema', 'VisitorPortfolioWriteSchema', 'VISITOR_DEVICE_VALUES', 'TRACK_RESPONSE_EXAMPLE', 'VISITOR_RECORD_EXAMPLE', 'VISITOR_PORTFOLIO_RECORD_EXAMPLE', 'VISITOR_WRITE_EXAMPLE', 'VISITOR_PORTFOLIO_WRITE_EXAMPLE', 'VisitorBlogWriteSchema', 'VISITOR_BLOG_WRITE_EXAMPLE',
+    'BlogItemSchema', 'BlogListItemSchema', 'BlogListSchema', 'BlogListMetaSchema', 'BlogListEnvelopeSchema', 'BlogImageBlockSchema', 'BlogDescriptionBlockSchema', 'BlogVideoBlockSchema', 'BlogContentBlockSchema', 'BLOG_BLOCK_TYPES', 'BLOG_VIDEO_PROVIDERS', 'BLOG_VIDEO_ID_PATTERN', 'BLOG_ITEM_EXAMPLE', 'BLOG_LIST_EXAMPLE', 'BLOG_LIST_ENVELOPE_EXAMPLE',
 ];
 
 const subpathToRelativeSourcePath = (subpath: string): string => {

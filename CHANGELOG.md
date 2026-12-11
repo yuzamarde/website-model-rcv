@@ -26,6 +26,34 @@ for the contract.
 
 _Nothing yet._
 
+## [6.2.0] — 2026-12-11 — MINOR (additive) — blog entries
+
+New endpoint shapes for the blog and news entries of a site owner. QA-0091 RFC-0089 IMP2. Nothing existing is removed,
+renamed or retyped; a consumer that stays on 6.1.0 is not affected.
+
+- **New `src/schemas/blog.ts`** (subpath `website-model-rcv/schemas/blog`):
+  - `BlogItemSchema`: the DETAIL of `GET /site/:apiKey/blog/slug/:slug` (13 fields; `likesCount`, `viewsCount` and
+    `websiteViewsCount` are optional and sent only when a caller asks for engagement, like portfolio).
+  - `BlogListItemSchema`, `BlogListSchema`, `BlogListMetaSchema` (`{ total, limit, offset, hasMore }`),
+    `BlogListEnvelopeSchema`: the LIST of `GET /site/:apiKey/blog?limit&offset`.
+  - Content blocks `BlogImageBlockSchema` (`{ type, url, alt }`), `BlogDescriptionBlockSchema` (`{ type, html }`) and
+    `BlogVideoBlockSchema` (`{ type, provider, videoId, start }`). **A video block is data only: it has no `html` key.**
+    The page builds the player from `videoId` and `start`; `videoId` matches `BLOG_VIDEO_ID_PATTERN`.
+  - `reportUrl` on the detail: the report form for the entry on the main site.
+  - `BLOG_BLOCK_TYPES`, `BLOG_VIDEO_PROVIDERS`, `BLOG_VIDEO_ID_PATTERN`, three `*_EXAMPLE` constants, the inferred types.
+  - Never in these shapes: the owner, the moderation record, the status, created/updated timestamps, Media ids.
+- **`VisitorBlogWriteSchema`** + `VISITOR_BLOG_WRITE_EXAMPLE` (`src/schemas/visitor.ts`): the write shape of
+  `visitorblogs`, the same slim five fields as `VisitorPortfolioWriteSchema` with `blogId`. Mirrors model-rcv
+  `definitions/visitorBlog.js`.
+- **`SitemapSchema` gains optional `blogs[]`** (`SitemapBlogRefSchema`: `{ id, slug, updatedAt }`), for the entry URLs
+  and their `<lastmod>`. `sections`, `portfolioIds` and `portfolios` are unchanged.
+- Same values as model-rcv v9.1.0 (`definitions/blog.js`, `schemas/blog/query/responses.js`); porto-be's
+  `blogWire-parity` test keeps the two equal, key for key and in order.
+- Order: publish this tag, pin it in porto-be and porto-rs, then model-rcv v9.1.0. No server sends these shapes yet:
+  the endpoints are built in RFC-0089 IMP3 (porto-be) and IMP4 (porto-rs).
+- Consumers: no repin is needed until a template shows blog pages (rcv origin first, RFC-0089 IMP9 and IMP10).
+  A template on 5.0.0 or 6.x keeps working: every existing shape is untouched and `blogs` is optional.
+
 ## [6.1.0] — 2026-12-08 — MINOR (additive) — three experience contract types
 
 - `EXPERIENCE_CONTRACT_TYPES` (`src/schemas/experience.ts`) gains `Contract`, `Freelance` and `Self-employed`, appended after

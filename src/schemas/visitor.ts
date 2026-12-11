@@ -217,6 +217,23 @@ export const VisitorPortfolioWriteSchema = z.object({
 
 export type VisitorPortfolioWrite = z.infer<typeof VisitorPortfolioWriteSchema>;
 
+// VisitorBlog write — v6.2.0 (RFC-0089), ADDITIVE. One row per visit to a blog entry page
+// (`GET /api/public/user/site/:apiKey/blog/slug/:slug`), collection `visitorblogs`, written by
+// porto-be and porto-rs. The same slim 5 fields as VisitorPortfolioWriteSchema with `blogId`
+// (the entry's Mongo `_id` as a hex string) in place of `portfolioId`; same identity rule
+// (`visitorId` from `X-Porto-Visitor-Id`, else the salted `ipHash`), same daily dedup, same 90-day TTL.
+// Mirrors `porto-be/src/contracts/definitions/visitorBlog.js` VISITOR_BLOG_FIELDS
+// (kept equal by `porto-be/scripts/ci/check-visitor-schema-sync.js`).
+export const VisitorBlogWriteSchema = z.object({
+    userId:    z.string(),
+    blogId:    z.string(),
+    ipHash:    z.string(),
+    visitorId: z.string().nullable().optional(),
+    visitedAt: z.union([z.string(), z.date()]).optional(),
+});
+
+export type VisitorBlogWrite = z.infer<typeof VisitorBlogWriteSchema>;
+
 export const VISITOR_WRITE_EXAMPLE: VisitorWrite = {
     userId:      '0f2b5534-6f72-4ee9-ae38-347e8e0cd48f',
     ipHash:      '7e3ce1d88827abe35be845290a93631234567890abcdef1234567890abcdef12',
@@ -239,4 +256,12 @@ export const VISITOR_PORTFOLIO_WRITE_EXAMPLE: VisitorPortfolioWrite = {
     ipHash:      '7e3ce1d88827abe35be845290a93631234567890abcdef1234567890abcdef12',
     visitorId:   '550e8400-e29b-41d4-a716-446655440000',
     visitedAt:   '2026-05-23T07:23:40.387Z',
+};
+
+export const VISITOR_BLOG_WRITE_EXAMPLE: VisitorBlogWrite = {
+    userId:    '0f2b5534-6f72-4ee9-ae38-347e8e0cd48f',
+    blogId:    '64f1a2b3c4d5e6f7a8b9c0aa',
+    ipHash:    '7e3ce1d88827abe35be845290a93631234567890abcdef1234567890abcdef12',
+    visitorId: '550e8400-e29b-41d4-a716-446655440000',
+    visitedAt: '2026-12-01T09:05:12.004Z',
 };

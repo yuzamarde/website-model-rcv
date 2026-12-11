@@ -151,11 +151,49 @@ export {
     SITEMAP_SECTIONS,
     // RFC-0041 — per-portfolio { id, slug } rows for slug-URL sitemap generation
     SitemapPortfolioRefSchema,
+    // RFC-0089 (v6.2.0) — per-entry { id, slug, updatedAt } rows of the optional blogs[]
+    SitemapBlogRefSchema,
     SITEMAP_EXAMPLE,
     type Sitemap,
     type SitemapSection,
     type SitemapPortfolioRef,
+    type SitemapBlogRef,
 } from './schemas/sitemap.js';
+
+// Blog entries — RFC-0089 (v6.2.0)
+export {
+    // DETAIL endpoint shape (/blog/slug/:slug)
+    BlogItemSchema,
+    BlogImageBlockSchema,
+    BlogDescriptionBlockSchema,
+    BlogVideoBlockSchema,
+    BlogContentBlockSchema,
+    // LIST endpoint shapes (/blog)
+    BlogListItemSchema,
+    BlogListSchema,
+    BlogListMetaSchema,
+    BlogListEnvelopeSchema,
+    // Shared enums and the video id rule
+    BLOG_BLOCK_TYPES,
+    BLOG_VIDEO_PROVIDERS,
+    BLOG_VIDEO_ID_PATTERN,
+    // Examples
+    BLOG_ITEM_EXAMPLE,
+    BLOG_LIST_EXAMPLE,
+    BLOG_LIST_ENVELOPE_EXAMPLE,
+    // Types
+    type BlogItem,
+    type BlogImageBlock,
+    type BlogDescriptionBlock,
+    type BlogVideoBlock,
+    type BlogContentBlock,
+    type BlogListItem,
+    type BlogList,
+    type BlogListMeta,
+    type BlogListEnvelope,
+    type BlogBlockType,
+    type BlogVideoProvider,
+} from './schemas/blog.js';
 
 export {
     TrackQuerySchema,
@@ -164,17 +202,21 @@ export {
     VisitorPortfolioRecordSchema,
     VisitorWriteSchema,
     VisitorPortfolioWriteSchema,
+    // RFC-0089 (v6.2.0) — visits to a blog entry page
+    VisitorBlogWriteSchema,
     VISITOR_DEVICE_VALUES,
     TRACK_RESPONSE_EXAMPLE,
     VISITOR_RECORD_EXAMPLE,
     VISITOR_PORTFOLIO_RECORD_EXAMPLE,
     VISITOR_WRITE_EXAMPLE,
     VISITOR_PORTFOLIO_WRITE_EXAMPLE,
+    VISITOR_BLOG_WRITE_EXAMPLE,
     type TrackQuery,
     type TrackResponse,
     type VisitorRecord,
     type VisitorPortfolioRecord,
     type VisitorWrite,
     type VisitorPortfolioWrite,
+    type VisitorBlogWrite,
     type VisitorDevice,
 } from './schemas/visitor.js';

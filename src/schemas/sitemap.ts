@@ -18,6 +18,10 @@
  * SCOPED slug URL (`…/portfolio/owner/slug/:slug` or
  * `…/portfolio/creator/:ownerHandle/slug/:slug`) instead of only the legacy
  * unscoped one. Both null when `slug` is null.
+ * v1.3 (RFC-0089, package v6.2.0) — ADDITIVE, optional `blogs[]`: one `{ id, slug, updatedAt }`
+ * row per PUBLIC blog entry (published, due, not removed), for the `/blog/<slug>` URLs and their
+ * `<lastmod>`. A server on an older version omits the key; a site without entries gets `[]`.
+ * `sections` is unchanged: a template that has a blog index page adds that page itself.
  */
 import { z } from 'zod';
 import { PORTFOLIO_SLUG_SCOPE_VALUES } from './portfolio.js';
@@ -47,10 +51,22 @@ export const SitemapPortfolioRefSchema = z.object({
 });
 export type SitemapPortfolioRef = z.infer<typeof SitemapPortfolioRefSchema>;
 
+// RFC-0089 (v6.2.0) — one public blog entry for sitemap generation. `slug` is what the entry
+// URL is built from (encode it: a slug keeps the script of its title). `updatedAt` is the UTC
+// instant of the last change, for `<lastmod>`; null means "leave lastmod out".
+export const SitemapBlogRefSchema = z.object({
+    id: z.string(),
+    slug: z.string(),
+    updatedAt: z.string().nullable(),
+});
+export type SitemapBlogRef = z.infer<typeof SitemapBlogRefSchema>;
+
 export const SitemapSchema = z.object({
     sections: z.array(z.string()),
     portfolioIds: z.array(z.string()),
     portfolios: z.array(SitemapPortfolioRefSchema).optional(),
+    // RFC-0089 (v6.2.0) — ADDITIVE. Optional so a consumer or a server on a pre-6.2 tag keeps validating.
+    blogs: z.array(SitemapBlogRefSchema).optional(),
 });
 
 export type Sitemap = z.infer<typeof SitemapSchema>;
@@ -73,5 +89,8 @@ export const SITEMAP_EXAMPLE: Sitemap = {
     portfolios: [
         { id: '64f1a2b3c4d5e6f7a8b9c0d9', slug: 'e-commerce-dashboard', slugScope: 'owner', ownerHandle: null },
         { id: '64f1a2b3c4d5e6f7a8b9c0e0', slug: null, slugScope: null, ownerHandle: null },
+    ],
+    blogs: [
+        { id: '64f1a2b3c4d5e6f7a8b9c0aa', slug: 'why-i-moved-our-api-to-rust', updatedAt: '2026-12-02T08:00:00.000Z' },
     ],
 };

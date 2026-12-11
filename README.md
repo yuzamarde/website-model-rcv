@@ -80,6 +80,7 @@ Each endpoint has a Zod schema + an inferred TypeScript type. Source lives in
 | [`src/schemas/skillStack.ts`](./src/schemas/skillStack.ts)       | `/skills`                           | `SkillStackSchema`, `SKILL_PROFICIENCY_VALUES` |
 | [`src/schemas/meta.ts`](./src/schemas/meta.ts)                   | `/meta`                             | `MetaSchema`, `Meta` |
 | [`src/schemas/sitemap.ts`](./src/schemas/sitemap.ts)             | `/sitemap`                          | `SitemapSchema`, `SITEMAP_SECTIONS` |
+| [`src/schemas/blog.ts`](./src/schemas/blog.ts)                   | `/blog`, `/blog/slug/:slug` (v6.2.0; served from RFC-0089 IMP3/IMP4 on) | `BlogItemSchema`, `BlogListEnvelopeSchema`, content block schemas, `BLOG_VIDEO_ID_PATTERN` |
 
 ---
 
